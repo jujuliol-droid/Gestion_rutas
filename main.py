@@ -129,6 +129,7 @@ def menu_principal():
             break
         else:
             print("Opción no válida. Intente nuevamente.\n")
+## Punto de entrada del programa
 
 
 menu_principal()
