@@ -16,7 +16,7 @@ from funciones import (
 
 def menu_rutas():
     while True:
-        print("\n===== GESTIÓN DE RUTAS =====")
+        print("\n======== GESTIÓN DE RUTAS ===========")
         print("1. Registrar ruta")
         print("2. Ver rutas")
         print("3. Modificar ruta")
