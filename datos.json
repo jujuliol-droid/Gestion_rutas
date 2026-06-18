@@ -1,0 +1,44 @@
+{
+    "rutas": [
+        {
+            "id": "1",
+            "origen": "Valledupar",
+            "paradas": "Directo",
+            "destino": "La Paz"
+        },
+        {
+            "id": "2",
+            "origen": "La Paz",
+            "paradas": "Directo",
+            "destino": "San Diego"
+        }
+    ],
+    "buses": [
+        {
+            "id": "001",
+            "marca": "Marcopolo",
+            "modelo": "ab",
+            "anio": "2020",
+            "dueno": "juan",
+            "conductor": "pedro"
+        },
+        {
+            "id": "002",
+            "marca": "Mercedes",
+            "modelo": "bc",
+            "anio": "2022",
+            "dueno": "manuel",
+            "conductor": "camilo"
+        }
+    ],
+    "asignaciones": [
+        {
+            "ruta": "1",
+            "bus": "001"
+        },
+        {
+            "ruta": "2",
+            "bus": "002"
+        }
+    ]
+}

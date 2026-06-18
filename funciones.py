@@ -258,9 +258,55 @@ def asignar_bus_a_ruta():
 
     print("Bus asignado correctamente a la ruta.\n")
 
+def modificar_asignacion():
+    print("\n=== MODIFICAR ASIGNACIÓN ===")
+
+    id_ruta = input("Ingrese el ID de la ruta: ")
+    id_bus = input("Ingrese el ID del bus: ")
+
+    for asignacion in asignaciones:
+
+        if asignacion["ruta"] == id_ruta and asignacion["bus"] == id_bus:
+
+            print("Deje vacío el campo que no desea modificar.")
+
+            nueva_ruta = input("Nuevo ID de ruta: ")
+            nuevo_bus = input("Nuevo ID de bus: ")
+
+            if nueva_ruta != "":
+                asignacion["ruta"] = nueva_ruta
+
+            if nuevo_bus != "":
+                asignacion["bus"] = nuevo_bus
+
+            guardar_datos()
+
+            print("Asignación modificada correctamente.\n")
+            return
+
+    print("La asignación no existe.\n")
+
+def eliminar_asignacion():
+    print("\n=== ELIMINAR ASIGNACIÓN ===")
+
+    id_ruta = input("Ingrese el ID de la ruta: ")
+    id_bus = input("Ingrese el ID del bus: ")
+
+    for asignacion in asignaciones:
+
+        if asignacion["ruta"] == id_ruta and asignacion["bus"] == id_bus:
+
+            asignaciones.remove(asignacion)
+
+            guardar_datos()
+
+            print("Asignación eliminada correctamente.\n")
+            return
+
+    print("La asignación no existe.\n")
 
 def consultar_historial():
-    print("\n=== HISTORIAL DE ASIGNACIONES ===")
+    print("\n=== ASIGNACIONES REGISTRADAS ===")
 
     if len(asignaciones) == 0:
         print("No hay asignaciones registradas.\n")
@@ -274,3 +320,4 @@ def reporte_general():
     print(f"Total de rutas registradas: {len(rutas)}")
     print(f"Total de buses registrados: {len(buses)}")
     print(f"Total de asignaciones realizadas: {len(asignaciones)}\n")
+

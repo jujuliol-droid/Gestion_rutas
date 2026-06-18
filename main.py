@@ -10,7 +10,9 @@ from funciones import (
     eliminar_bus,
     asignar_bus_a_ruta,
     consultar_historial,
-    reporte_general
+    reporte_general,
+    modificar_asignacion,
+    eliminar_asignacion
 )
 
 
@@ -22,6 +24,8 @@ def menu_rutas():
         print("3. Modificar ruta")
         print("4. Eliminar ruta")
         print("5. Volver al menú principal")
+        print("===========================================\n")
+
 
         opcion = input("Seleccione una opción: ")
 
@@ -41,12 +45,14 @@ def menu_rutas():
 
 def menu_buses():
     while True:
-        print("\n===== GESTIÓN DE BUSES =====")
+        print("\n======== GESTIÓN DE BUSES ==========")
         print("1. Registrar bus")
         print("2. Ver buses")
         print("3. Modificar bus")
         print("4. Eliminar bus")
         print("5. Volver al menú principal")
+        print("===========================================\n")
+
 
         opcion = input("Seleccione una opción: ")
 
@@ -66,37 +72,35 @@ def menu_buses():
 
 def menu_asignaciones():
     while True:
-        print("\n===== ASIGNACIONES =====")
+        print("\n======== ASIGNACIONES ==========")
         print("1. Asignar bus a ruta")
-        print("2. Consultar historial de asignaciones")
-        print("3. Volver al menú principal")
+        print("2. Ver asignaciones")
+        print("3. Modificar asignación")
+        print("4. Eliminar asignación")
+        print("5. Volver al menú principal")
+        print("===========================================\n")
+
 
         opcion = input("Seleccione una opción: ")
 
         if opcion == "1":
             asignar_bus_a_ruta()
+
         elif opcion == "2":
             consultar_historial()
+
         elif opcion == "3":
+            modificar_asignacion()
+
+        elif opcion == "4":
+            eliminar_asignacion()
+
+        elif opcion == "5":
             break
+
         else:
             print("Opción no válida.\n")
 
-
-def menu_reportes():
-    while True:
-        print("\n===== REPORTES Y CONSULTAS =====")
-        print("1. Reporte general")
-        print("2. Volver al menú principal")
-
-        opcion = input("Seleccione una opción: ")
-
-        if opcion == "1":
-            reporte_general()
-        elif opcion == "2":
-            break
-        else:
-            print("Opción no válida.\n")
 
 
 def menu_principal():
@@ -110,9 +114,9 @@ def menu_principal():
         print("1. Gestión de rutas")
         print("2. Gestión de buses")
         print("3. Asignaciones")
-        print("4. Reportes y consultas")
+        print("4. Reporte general")
         print("5. Salir")
-        print("===========================================")
+        print("===========================================\n")
 
         opcion = input("Seleccione una opción: ")
 
@@ -123,13 +127,13 @@ def menu_principal():
         elif opcion == "3":
             menu_asignaciones()
         elif opcion == "4":
-            menu_reportes()
+            reporte_general()
         elif opcion == "5":
             print("Saliendo del sistema... Gracias.")
             break
         else:
             print("Opción no válida. Intente nuevamente.\n")
-## Punto de entrada del programa
+
 
 
 menu_principal()
